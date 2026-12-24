@@ -1,0 +1,256 @@
+/* This stylesheet is scoped to the customer authentication layout only. */
+.root {
+  --ink: #351713;
+  --wine: #65152a;
+  --muted: #775b51;
+  --cream: #fbf6ed;
+  --line: #dfcdb7;
+  color-scheme: light;
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  min-height: 100dvh;
+  background: var(--cream);
+  color: var(--ink);
+  font: 16px/1.4 "Segoe UI", Arial, sans-serif;
+  box-sizing: border-box;
+}
+.root *, .root *::before, .root *::after { box-sizing: border-box; }
+.root button, .root input { font: inherit; }
+.root button { cursor: pointer; }
+.root button:disabled { cursor: default; opacity: .65; }
+.root a:focus-visible, .root button:focus-visible, .root input:focus-visible {
+  outline: 2px solid #b17d37;
+  outline-offset: 3px;
+}
+.root a { color: inherit; text-decoration: none; }
+.root p, .root h1, .root h2 { margin: 0; }
+.masthead {
+  height: 94px;
+  padding: 9px clamp(24px, 4.4vw, 76px);
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  flex-shrink: 0;
+}
+.identity { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.identity img {
+  height: 65px; width: 70px; object-fit: contain; mix-blend-mode: multiply;
+}
+.wordmark { font: 20px/1 Georgia, serif; letter-spacing: .12em; white-space: nowrap; }
+.wordmark small {
+  display: block; font: 10px/1.5 "Segoe UI", sans-serif;
+  letter-spacing: .33em; color: #977048; margin-top: 8px;
+}
+.headerTitle { font: italic 21px Georgia, serif; color: #795a44; }
+.root .backLink {
+  white-space: nowrap; background: transparent; border: 1px solid #cbb28e;
+  color: var(--wine); padding: 10px 16px; border-radius: 2px; font-size: 13px;
+}
+.root .backLink:hover { background: #efe0cc; }
+.atelier {
+  flex: 1; margin: 0 clamp(16px, 3.5vw, 60px); position: relative;
+  display: grid; grid-template-columns: 50% 50%; grid-template-rows: minmax(0,1fr);
+  min-height: 0; background: #fffaf2; box-shadow: 0 12px 54px #5e33120d;
+  overflow: hidden;
+}
+.visual, .formSide { grid-row: 1; align-self: stretch; min-width: 0; min-height: 0; }
+.visual {
+  grid-column: 1; position: relative; isolation: isolate; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 12%, #421a20 0%, #300d15 46%, #210a10 100%);
+  display: flex; flex-direction: column; justify-content: center; padding: 13px;
+}
+.formSide {
+  grid-column: 2; display: flex; flex-direction: column; align-items: center;
+  justify-content: safe center; padding: 24px 6%; overflow: auto;
+}
+/* These positions change immediately underneath the page-turn canvas.
+   They never run their own slide or fade transition. */
+.atelier[data-mode="signup"] .visual { transform: translateX(100%); }
+.atelier[data-mode="signup"] .formSide { transform: translateX(-100%); }
+.photoStage {
+  position: relative; min-width: 0; min-height: 0; overflow: hidden;
+  flex: 0 1 auto; aspect-ratio: 2/1; width: 100%;
+}
+.atelier[data-mode="signup"] .photoStage { aspect-ratio: 16/9; }
+.fashion {
+  position: absolute; inset: 0; height: 100%; width: 100%;
+  object-fit: contain; object-position: center;
+}
+.maroon { opacity: 1; }
+.ivory { opacity: 0; }
+.atelier[data-mode="signup"] .maroon { opacity: 0; }
+.atelier[data-mode="signup"] .ivory { opacity: 1; }
+.frame { position: absolute; inset: 13px; border: 1px solid #f9dba78a; pointer-events: none; z-index: 1; }
+.caption {
+  position: relative; z-index: 1; color: #fff3db;
+  flex: 0 0 auto; padding: clamp(13px, 2.5dvh, 24px) clamp(20px, 4vw, 56px) clamp(10px, 2dvh, 19px);
+}
+.kicker {
+  font: 600 clamp(10px, 1.45dvh, 12px)/1.4 "Segoe UI", sans-serif;
+  letter-spacing: .2em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 12px;
+}
+.kicker span, .edition span { display: inline-block; width: 32px; flex-shrink: 0; height: 1px; background: #e6bf7c; }
+.caption h2 {
+  font: normal clamp(30px, min(4.15vw, 6.2dvh), 67px)/1.02 Georgia, serif;
+  letter-spacing: -.045em; margin: clamp(9px, 1.5dvh, 15px) 0 clamp(7px, 1.4dvh, 14px);
+}
+.caption h2 em { font-style: italic; color: #f4dba9; }
+.visualCopy { font: clamp(14px, 2.1dvh, 17px)/1.4 Georgia, serif; max-width: 420px; }
+.edition {
+  margin-top: clamp(9px, 2dvh, 21px); font-size: 10px; font-weight: 600;
+  letter-spacing: .18em; display: flex; gap: 9px; align-items: center;
+}
+.formWrap { width: min(100%, 450px); flex-shrink: 0; }
+.switcher {
+  position: relative; display: flex; border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(12px, 2.4dvh, 26px);
+}
+.switcher button {
+  flex: 1; background: none; border: 0; padding: clamp(8px, 1.55dvh, 14px) 6px;
+  font-size: 14px; color: var(--muted); font-weight: 500; text-align: center;
+}
+.switcher button[aria-selected="true"] { color: var(--wine); font-weight: 650; }
+.tabIndicator { position: absolute; width: 50%; height: 2px; bottom: -1px; left: 0; background: var(--wine); }
+.atelier[data-mode="signup"] .tabIndicator { transform: translateX(100%); }
+.authPanel h1 {
+  font: normal clamp(30px, min(3.4vw, 5.8dvh), 52px)/1.02 Georgia, serif;
+  color: #48151a; letter-spacing: -.05em;
+}
+.authPanel .introCopy {
+  margin: 8px 0 clamp(12px, 2.4dvh, 23px);
+  font: clamp(14px, 2.1dvh, 16px)/1.4 "Segoe UI", sans-serif; color: var(--muted);
+}
+.field { min-width: 0; margin-top: clamp(8px, 1.65dvh, 13px); }
+.field label { display: block; font-size: 14px; font-weight: 550; color: #593c33; line-height: 1.3; margin-bottom: 5px; }
+.field input {
+  width: 100%; min-width: 0; height: clamp(36px, 5.8dvh, 48px);
+  border: 1px solid #d9c5ae; background: #fffdf9; color: var(--ink);
+  padding: 0 14px; border-radius: 3px; font-size: 15px;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field input::placeholder { color: #a08b7e; }
+.field input:focus { border-color: #ab794a; outline: none; box-shadow: 0 0 0 3px #ad7c3921; }
+.field input[aria-invalid="true"] { border-color: #a82942; }
+.passwordField { position: relative; }
+.passwordField input { padding-right: 65px; }
+.showPassword {
+  position: absolute; right: 5px; top: 0; height: 100%; background: none;
+  border: 0; padding: 0 10px; color: #7c523c; font-size: 13px !important;
+}
+.root .helpLink, .textButton {
+  border: 0; background: none; padding: 0; color: var(--wine);
+  font-size: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+}
+.root .helpLink { display: block; margin: clamp(9px, 1.5dvh, 14px) 0 0 auto; width: max-content; font-size: 13px; }
+.submit {
+  width: 100%; min-height: clamp(38px, 5.9dvh, 49px); margin-top: clamp(10px, 2dvh, 17px);
+  background: #65152a; color: #fff8ed; font-size: 15px !important; font-weight: 600 !important;
+  letter-spacing: .025em; border: 1px solid #65152a; border-radius: 3px;
+  box-shadow: 0 8px 18px #6d14281c; transition: background .2s;
+}
+.submit:hover:not(:disabled) { background: #7e2336; }
+.authPanel .switchCopy { margin-top: clamp(10px, 2dvh, 20px); text-align: center; font-size: 14px; color: var(--muted); line-height: 1.4; }
+.accountNote {
+  margin-top: clamp(12px, 2.3dvh, 24px); padding-top: clamp(9px, 1.7dvh, 16px);
+  border-top: 1px solid var(--line); display: flex; justify-content: center;
+  align-items: center; gap: 12px; color: #806d5e; font-size: 12px;
+}
+.accountNote a:hover, .footer a:hover { text-decoration: underline; }
+.root .fieldError, .root .formError, .root .formSuccess { color: #9d2440; font-size: 12px; line-height: 1.35; margin-top: 5px; }
+.root .formError, .root .formSuccess { padding: 8px 10px; border: 1px solid #9d24404c; background: #9d24400a; border-radius: 3px; margin-top: 10px; }
+.root .formSuccess { color: #356139; border-color: #3561394d; background: #3561390a; }
+.signupPanel h1 { font-size: clamp(29px, min(3vw, 4.8dvh), 44px); }
+.signupPanel .introCopy { margin-bottom: clamp(5px, 1dvh, 12px); }
+.signupPanel .field { margin-top: clamp(6px, 1.15dvh, 10px); }
+.signupPanel .switchCopy { margin-top: clamp(8px, 1.45dvh, 13px); }
+.footer {
+  padding: clamp(7px, 1.6dvh, 15px) clamp(20px, 4vw, 76px);
+  min-height: 28px; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; color: #8b7664; font-size: 11px; letter-spacing: .09em; line-height: 1.2;
+}
+.pageTurn { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 20; display: block; pointer-events: none; }
+.pageTurn[hidden] { display: none; }
+.atelier[data-turning="true"] .formSide, .atelier[data-turning="true"] .visual { pointer-events: none; }
+.atelier[data-turning="true"] button:disabled { opacity: 1; }
+
+@media (min-width: 801px) {
+  .root { height: 100dvh; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .masthead { height: clamp(58px, 9dvh, 84px); padding: 5px clamp(20px, 4vw, 72px); }
+  .identity img { height: clamp(43px, 6.7dvh, 62px); width: clamp(46px, 7dvh, 66px); }
+  .formSide { padding: clamp(9px, 2.6dvh, 26px) clamp(20px, 5vw, 76px); }
+}
+@media (min-width: 1100px) {
+  .atelier { grid-template-columns: 56% 44%; }
+  .atelier[data-mode="signup"] .visual { transform: translateX(78.5714286%); }
+  .atelier[data-mode="signup"] .formSide { transform: translateX(-127.2727273%); }
+  .formSide { padding-inline: clamp(22px, 4.2vw, 69px); }
+}
+@media (min-width: 801px) and (max-height: 720px) {
+  .formSide { padding-block: 10px; }
+  .switcher { margin-bottom: 12px; }
+  .switcher button { padding: 8px 6px; }
+  .signupPanel h1 { font-size: clamp(26px, 4.6dvh, 36px); }
+  .signupPanel .introCopy { margin: 5px 0 4px; }
+  .signupPanel .field { margin-top: 6px; }
+  .signupPanel .field label { margin-bottom: 4px; }
+  .signupPanel .field input { height: 36px; }
+  .signupPanel .submit { margin-top: 10px; min-height: 38px; }
+  .signupPanel .switchCopy { margin-top: 9px; }
+  .accountNote { margin-top: 11px; padding-top: 8px; }
+}
+@media (min-width: 1000px) and (max-height: 590px) {
+  .signupForm { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 12px; }
+  .signupForm .submit, .signupForm .formError, .signupForm .formSuccess { grid-column: 1/-1; }
+  .signupForm .field input { padding: 0 8px; font-size: 13px; }
+  .signupForm .passwordField input { padding-right: 43px; }
+  .signupForm .showPassword { right: 1px; padding: 0 5px; font-size: 12px !important; }
+}
+@media (min-width: 801px) and (max-height: 530px) {
+  .root { height: auto; min-height: 100dvh; grid-template-rows: auto minmax(405px,1fr) auto; }
+}
+@media (max-width: 800px) {
+  .masthead { height: 76px; padding: 8px 16px; gap: 8px; }
+  .identity { gap: 8px; }
+  .identity img { height: 47px; width: 52px; }
+  .wordmark { font-size: 15px; letter-spacing: .08em; }
+  .wordmark small { font-size: 8px; letter-spacing: .2em; margin-top: 4px; }
+  .headerTitle { display: none; }
+  .root .backLink { font-size: 12px; padding: 9px 10px; }
+  .atelier { margin: 0 12px; display: flex; flex-direction: column; flex: 1 0 auto; min-height: 0; }
+  .visual, .formSide { transform: none !important; }
+  .visual { display: grid; grid-template-rows: auto auto; padding: 9px; }
+  .photoStage { aspect-ratio: 16/9; }
+  .caption { padding: 15px 18px 19px; }
+  .caption h2 { font-size: clamp(32px, 7.4vw, 48px); }
+  .visualCopy { max-width: 100%; }
+  .edition { display: none; }
+  .frame { inset: 9px; }
+  .formSide { padding: 27px 22px 32px; overflow: visible; }
+  .switcher { margin-bottom: 23px; }
+  .field input { height: 46px; font-size: 16px; }
+  .footer { padding: 14px 16px; font-size: 10px; }
+}
+@media (max-width: 360px) {
+  .wordmark { font-size: 12px; }
+  .identity img { width: 39px; height: 40px; }
+  .root .backLink { padding: 8px 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pageTurn { display: none !important; }
+  .root button, .root input { transition: none !important; }
+}
+
+/* A concise, context-aware invitation in the existing form space. */
+.authPanel .shoppingNotice {
+  margin: 9px 0 clamp(8px, 1.8dvh, 16px);
+  padding: 8px 12px;
+  border-left: 2px solid #b98e54;
+  background: #f4e8d7;
+  color: #674431;
+  font-size: clamp(12px, 1.75dvh, 14px);
+  line-height: 1.42;
+}
+.signupPanel .shoppingNotice { margin-bottom: 5px; }
+@media (min-width: 801px) and (max-height: 720px) {
+  .authPanel .shoppingNotice { margin: 6px 0; padding: 6px 10px; font-size: 12px; }
+}
