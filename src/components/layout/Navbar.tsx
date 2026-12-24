@@ -376,6 +376,7 @@ export function Navbar() {
 
           <Link
             href="/wishlist"
+            prefetch={false}
             aria-label="Wishlist"
             className="hidden sm:inline-flex relative p-1.5 text-[#240F07] hover:text-[#500E14] transition-colors"
           >

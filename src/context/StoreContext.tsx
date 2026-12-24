@@ -88,17 +88,40 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   // INITIAL_SESSION, SIGNED_IN and SIGNED_OUT keep the local shopping data
-  // attached to the current customer. Never expose a previous customer's bag.
+  // attached to the current customer. Verify with getUser() so stale/revoked
+  // cookies never bypass client shopping gates.
   useEffect(() => {
     const supabase = createSupabaseBrowserClient();
     if (!supabase) return;
+    let active = true;
+
+    supabase.auth
+      .getUser()
+      .then(({ data, error }) => {
+        if (!active) return;
+        const owner =
+          !error && data.user && !data.user.is_anonymous ? data.user.id : null;
+        setShop((prev) => (prev.owner === owner ? prev : customerShop(owner)));
+        if (!owner) setIsCartDrawerOpen(false);
+        setAuthReady(true);
+      })
+      .catch(() => {
+        if (!active) return;
+        setShop(emptyShop());
+        setIsCartDrawerOpen(false);
+        setAuthReady(true);
+      });
+
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       const owner = session?.user && !session.user.is_anonymous ? session.user.id : null;
       setShop(prev => prev.owner === owner ? prev : customerShop(owner));
       if (!owner) setIsCartDrawerOpen(false);
       setAuthReady(true);
     });
-    return () => subscription.unsubscribe();
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
@@ -116,15 +139,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, [recentlyViewedSlugs, storageReady]);
 
   // UI-only gate. The server independently verifies the Supabase user before
-  // rendering checkout or creating any order. Wait for the session result
-  // rather than assuming an unhydrated customer is signed out.
+  // rendering checkout or creating any order. Verify with getUser() rather than
+  // trusting unverified local getSession() cookies.
   const requireCustomer = useCallback(async (reason: ShoppingReason, next: string) => {
     let owner: string | null = null;
     try {
       const supabase = createSupabaseBrowserClient();
       if (supabase) {
-        const { data: { session }, error } = await supabase.auth.getSession();
-        if (!error && session?.user && !session.user.is_anonymous) owner = session.user.id;
+        const { data: { user }, error } = await supabase.auth.getUser();
+        if (!error && user && !user.is_anonymous) owner = user.id;
       }
     } catch { /* fail closed */ }
 
@@ -133,11 +156,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       return owner;
     }
 
+    setShop(emptyShop());
     setIsCartDrawerOpen(false);
     setQuickViewProduct(null);
     setIsSearchOpen(false);
     if (!redirecting.current) {
       redirecting.current = true;
+      window.setTimeout(() => {
+        redirecting.current = false;
+      }, 1500);
       router.push(shoppingAuthHref(reason, next));
     }
     return null;

@@ -45,6 +45,7 @@ export function MobileBottomNav() {
           <Link
             key={item.href}
             href={item.href}
+            prefetch={item.href === "/wishlist" ? false : undefined}
             className={cn(
               "relative flex flex-col items-center justify-center gap-0.5 px-3 py-1 text-[10px] tracking-wide transition-colors",
               item.active ? "text-[#500E14] font-semibold" : "text-[#240F07]/75"

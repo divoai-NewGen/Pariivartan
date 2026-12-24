@@ -215,6 +215,7 @@ export function CartDrawer() {
                 <div className="grid grid-cols-2 gap-2.5 pt-1">
                   <Link
                     href="/cart"
+                    prefetch={false}
                     onClick={closeCartDrawer}
                     className="py-2.5 px-4 text-center border border-[#500E14] text-[#500E14] text-sm font-medium rounded-sm hover:bg-[#FAEAD9] transition-colors"
                   >
@@ -222,6 +223,7 @@ export function CartDrawer() {
                   </Link>
                   <Link
                     href="/checkout"
+                    prefetch={false}
                     onClick={closeCartDrawer}
                     className="py-2.5 px-4 text-center bg-[#500E14] text-[#FFFBF0] text-sm font-medium rounded-sm hover:bg-[#3B090E] transition-colors"
                   >

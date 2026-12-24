@@ -128,6 +128,7 @@ export default function AccountPage() {
 
         <Link
           href="/wishlist"
+          prefetch={false}
           className="p-5 bg-[#FFFBF0] border border-[#CCA888]/50 hover:border-[#500E14] rounded-sm transition-colors"
         >
           <Heart className="w-6 h-6 text-[#500E14] mb-2 stroke-[1.5]" />
@@ -141,6 +142,7 @@ export default function AccountPage() {
 
         <Link
           href="/cart"
+          prefetch={false}
           className="p-5 bg-[#FFFBF0] border border-[#CCA888]/50 hover:border-[#500E14] rounded-sm transition-colors"
         >
           <ShoppingBag className="w-6 h-6 text-[#500E14] mb-2 stroke-[1.5]" />

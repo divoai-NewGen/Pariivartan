@@ -170,6 +170,7 @@ export default function CartPage() {
 
             <Link
               href="/checkout"
+              prefetch={false}
               className="w-full py-3 px-4 bg-[#500E14] hover:bg-[#3B090E] text-[#FFFBF0] text-sm font-medium tracking-wide rounded-sm flex items-center justify-center gap-2 transition-colors"
             >
               Proceed to Checkout
